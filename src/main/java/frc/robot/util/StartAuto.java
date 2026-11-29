@@ -7,7 +7,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.measure.Distance;
 
-public class AutoStart {
+public class StartAuto {
 
   /**
    * @return a Pose2d from the start of a pathplanner path.
