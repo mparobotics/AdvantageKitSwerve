@@ -11,7 +11,7 @@ public class AutoManager {
       new LoggedDashboardChooser<>("Auto/Select Auto");
 
   public static void initAutoOptions(Drive drive) {
-    // Set up SysId routines -----------------------------
+    // ---------------- Set up SysId routines ----------------
     autoChooser.addOption(
         "Drive Wheel Radius Characterization", DriveCommands.wheelRadiusCharacterization(drive));
     autoChooser.addOption(
@@ -27,7 +27,7 @@ public class AutoManager {
     autoChooser.addOption(
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
 
-    // Testing Autos -------------------------------------
+    // ---------------- Testing Autos ----------------
     autoChooser.addOption("Example Auto", TestingAutos.ExampleAuto(drive));
   }
 

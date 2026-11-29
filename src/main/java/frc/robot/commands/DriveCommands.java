@@ -155,7 +155,15 @@ public class DriveCommands {
         .beforeStarting(() -> angleController.reset(drive.getRotation().getRadians()));
   }
 
-  // Auto Stuff
+  /**
+   * Drives a certain amount of meters.
+   *
+   * @param drive
+   * @param xMeters
+   * @param yMeters
+   * @param degreeRotation rotation speed is fixed at 50%
+   * @param mpsSpeed drive speed in m/s
+   */
   public static Command driveMeters(
       Drive drive, double xMeters, double yMeters, double degreeRotation, double mpsSpeed) {
     return Commands.defer(
@@ -197,19 +205,24 @@ public class DriveCommands {
         Set.of(drive));
   }
 
+  /** Follows a pathplanner path using AutoBuilder. */
   public static Command followPath(String name, boolean mirrored) {
     try {
-      if (!mirrored) {
-        return AutoBuilder.followPath(PathPlannerPath.fromPathFile(name));
-      } else {
-        return AutoBuilder.followPath(PathPlannerPath.fromPathFile(name).mirrorPath());
-      }
-
+      return AutoBuilder.followPath(PathPlannerPath.fromPathFile(name));
     } catch (Exception e) {
       System.out.print("Error following path: ");
       e.printStackTrace();
       return Commands.none();
     }
+  }
+
+  /**
+   * @param drive drive subsystem
+   * @param pose the pose to start at
+   * @return Command to set pose
+   */
+  public static Command setStartPose(Drive drive, Pose2d pose) {
+    return Commands.runOnce(() -> drive.setPose(pose), drive);
   }
 
   /**
