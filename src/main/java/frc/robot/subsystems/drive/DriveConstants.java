@@ -13,8 +13,6 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.util.Units;
-import frc.robot.subsystems.drive.DriveConstants.ModuleParams;
-
 import java.util.Arrays;
 
 public class DriveConstants {
@@ -24,11 +22,14 @@ public class DriveConstants {
   public static final double wheelBase = Units.inchesToMeters(28);
   public static final double driveBaseRadius = Math.hypot(trackWidth / 2.0, wheelBase / 2.0);
 
-  public static final Translation2d FRONT_LEFT = new Translation2d(trackWidth / 2.0, wheelBase / 2.0);
-  public static final Translation2d FRONT_RIGHT = new Translation2d(trackWidth / 2.0, -wheelBase / 2.0);
-  public static final Translation2d BACK_LEFT = new Translation2d(-trackWidth / 2.0, wheelBase / 2.0);
-  public static final Translation2d BACK_RIGHT = new Translation2d(-trackWidth / 2.0, -wheelBase / 2.0);
-
+  public static final Translation2d FRONT_LEFT =
+      new Translation2d(trackWidth / 2.0, wheelBase / 2.0);
+  public static final Translation2d FRONT_RIGHT =
+      new Translation2d(trackWidth / 2.0, -wheelBase / 2.0);
+  public static final Translation2d BACK_LEFT =
+      new Translation2d(-trackWidth / 2.0, wheelBase / 2.0);
+  public static final Translation2d BACK_RIGHT =
+      new Translation2d(-trackWidth / 2.0, -wheelBase / 2.0);
 
   /** Parameter values for one swerve module. */
   public record ModuleParams(
@@ -40,14 +41,14 @@ public class DriveConstants {
 
   public static final ModuleParams MOD_0 =
       new ModuleParams(
-          FRONT_LEFT,
+          FRONT_LEFT, // location
           10, // turnCanId
           11, // driveCanId
           12, // canCoderCanId
           new Rotation2d(-0.854)); // zeroRotation
   public static final ModuleParams MOD_1 =
       new ModuleParams(
-          FRONT_RIGHT, //location
+          FRONT_RIGHT, // location
           13, // turnCanId
           14, // driveCanId
           15, // canCoderCanId
@@ -71,9 +72,7 @@ public class DriveConstants {
   // --> FRONT_LEFT (0), FRONT_RIGHT (1), BACK_LEFT (2), BACK_RIGHT (3)
   // - PathPlanner *requires* this order
   // - This order is used everywhere else to ensure consistency between all components
-  public static final ModuleParams[] moduleParams = {
-    MOD_0, MOD_1, MOD_2, MOD_3
-  };
+  public static final ModuleParams[] moduleParams = {MOD_0, MOD_1, MOD_2, MOD_3};
 
   // Module translations array generated in the same order as moduleParams array
   public static final Translation2d[] moduleTranslations =
