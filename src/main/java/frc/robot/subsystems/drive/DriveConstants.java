@@ -13,6 +13,8 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.util.Units;
+import frc.robot.subsystems.drive.DriveConstants.ModuleParams;
+
 import java.util.Arrays;
 
 public class DriveConstants {
@@ -22,6 +24,12 @@ public class DriveConstants {
   public static final double wheelBase = Units.inchesToMeters(28);
   public static final double driveBaseRadius = Math.hypot(trackWidth / 2.0, wheelBase / 2.0);
 
+  public static final Translation2d FRONT_LEFT = new Translation2d(trackWidth / 2.0, wheelBase / 2.0);
+  public static final Translation2d FRONT_RIGHT = new Translation2d(trackWidth / 2.0, -wheelBase / 2.0);
+  public static final Translation2d BACK_LEFT = new Translation2d(-trackWidth / 2.0, wheelBase / 2.0);
+  public static final Translation2d BACK_RIGHT = new Translation2d(-trackWidth / 2.0, -wheelBase / 2.0);
+
+
   /** Parameter values for one swerve module. */
   public record ModuleParams(
       Translation2d location,
@@ -30,41 +38,41 @@ public class DriveConstants {
       int canCoderCanId,
       Rotation2d zeroRotation) {}
 
-  public static final ModuleParams FRONT_LEFT =
+  public static final ModuleParams MOD_0 =
       new ModuleParams(
-          new Translation2d(trackWidth / 2.0, wheelBase / 2.0), // location
+          FRONT_LEFT,
           10, // turnCanId
           11, // driveCanId
           12, // canCoderCanId
           new Rotation2d(-0.854)); // zeroRotation
-  public static final ModuleParams FRONT_RIGHT =
+  public static final ModuleParams MOD_1 =
       new ModuleParams(
-          new Translation2d(trackWidth / 2.0, -wheelBase / 2.0), // location
+          FRONT_RIGHT, //location
           13, // turnCanId
           14, // driveCanId
           15, // canCoderCanId
           new Rotation2d(-2.259)); // zeroRotation
-  public static final ModuleParams BACK_LEFT =
+  public static final ModuleParams MOD_2 =
       new ModuleParams(
-          new Translation2d(-trackWidth / 2.0, wheelBase / 2.0), // location
+          BACK_LEFT, // location
           16, // turnCanId
           17, // driveCanId
           18, // canCoderCanId
           new Rotation2d(-1.093)); // zeroRotation
-  public static final ModuleParams BACK_RIGHT =
+  public static final ModuleParams MOD_3 =
       new ModuleParams(
-          new Translation2d(-trackWidth / 2.0, -wheelBase / 2.0), // location
+          BACK_RIGHT, // location
           19, // turnCanId
           20, // driveCanId
           21, // canCoderCanId
           new Rotation2d(2.857)); // zeroRotation
 
   // List of module parameters in the *required* order:
-  // --> FRONT_LEFT, FRONT_RIGHT, BACK_LEFT, BACK_RIGHT
+  // --> FRONT_LEFT (0), FRONT_RIGHT (1), BACK_LEFT (2), BACK_RIGHT (3)
   // - PathPlanner *requires* this order
   // - This order is used everywhere else to ensure consistency between all components
   public static final ModuleParams[] moduleParams = {
-    FRONT_LEFT, FRONT_RIGHT, BACK_LEFT, BACK_RIGHT
+    MOD_0, MOD_1, MOD_2, MOD_3
   };
 
   // Module translations array generated in the same order as moduleParams array
