@@ -1,0 +1,118 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": -1.171851851851852,
+        "y": 8.86406640625
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": -0.317896456863626,
+        "y": 8.33277080277885
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.6872355324058192,
+        "y": 4.286813223382901
+      },
+      "prevControl": {
+        "x": 2.6520118786968405,
+        "y": 4.059144123319798
+      },
+      "nextControl": {
+        "x": 3.977374700396778,
+        "y": 4.350621389891555
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.8009385850777493,
+        "y": 4.773380931711922
+      },
+      "prevControl": {
+        "x": 4.0242579503508225,
+        "y": 4.661004505829838
+      },
+      "nextControl": {
+        "x": 3.266072398728458,
+        "y": 5.042530677295413
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.975230034730527,
+        "y": 2.764386429397108
+      },
+      "prevControl": {
+        "x": 2.5030163737066484,
+        "y": 3.4306470828649687
+      },
+      "nextControl": {
+        "x": 3.425035718387215,
+        "y": 2.129741874479185
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.598112413192856,
+        "y": 7.136869140628271
+      },
+      "prevControl": {
+        "x": 6.102099410730321,
+        "y": 6.538518228069239
+      },
+      "nextControl": {
+        "x": 7.117420203592109,
+        "y": 7.763321045602025
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.404459997112729,
+        "y": 6.814721426501714
+      },
+      "prevControl": {
+        "x": 1.505357277197486,
+        "y": 7.08372460937827
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "good autos",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}
