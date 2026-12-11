@@ -29,9 +29,9 @@ public class DriveConstants {
       };
 
   // Zeroed rotation values for each module, see setup instructions
-  public static final Rotation2d frontLeftZeroRotation = new Rotation2d(-0.854); // mod 1
-  public static final Rotation2d frontRightZeroRotation = new Rotation2d(-2.259); // mod 2
-  public static final Rotation2d backLeftZeroRotation = new Rotation2d(-1.093); // mod 0
+  public static final Rotation2d frontLeftZeroRotation = new Rotation2d(-0.854); // mod 0
+  public static final Rotation2d frontRightZeroRotation = new Rotation2d(-2.259); // mod 1
+  public static final Rotation2d backLeftZeroRotation = new Rotation2d(-1.093); // mod 2
   public static final Rotation2d backRightZeroRotation = new Rotation2d(2.857); // mod 3
 
   // Device CAN IDs
