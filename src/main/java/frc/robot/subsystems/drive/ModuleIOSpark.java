@@ -10,6 +10,7 @@ package frc.robot.subsystems.drive;
 import static frc.robot.subsystems.drive.DriveConstants.*;
 import static frc.robot.util.SparkUtil.*;
 
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
@@ -100,6 +101,9 @@ public class ModuleIOSpark implements ModuleIO {
               case 3 -> backRightCancoder;
               default -> 0;
             });
+
+    turnAbsoluteEncoder.getConfigurator().apply(new CANcoderConfiguration());
+
     driveEncoder = driveSpark.getEncoder();
     turnEncoder = turnSpark.getEncoder();
     driveController = driveSpark.getClosedLoopController();
